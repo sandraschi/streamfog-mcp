@@ -1,0 +1,7 @@
+INFO:     Started server process [304604]
+INFO:     Waiting for application startup.
+2026-10-31 20:42:58,860 - streamfog-mcp.bridge - INFO - Loaded 3 lens\u2192action mappings from lenses.json
+2026-10-31 20:42:58,863 - streamfog-mcp - INFO - Streamfog MCP startup - port=10994 streamerbot=127.0.0.1:8080 lenses=3
+2026-10-31 20:42:58,916 - mcp.server.streamable_http_manager - INFO - StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:10994 (Press CTRL+C to quit)
