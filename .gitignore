@@ -41,3 +41,7 @@ reports/
 native/binaries/
 native/target/
 native/gen/
+
+# editor and agent backup files
+*.bak-*
+*.bak_*
