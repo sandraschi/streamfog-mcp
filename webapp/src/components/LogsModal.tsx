@@ -46,6 +46,7 @@ export default function LogsModal({ onClose }: { onClose: () => void }) {
 	};
 
 	return (
+		// biome-ignore lint/a11y/noStaticElementInteractions: modal backdrop; click or Escape closes it, it is not a control.
 		<div
 			className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
 			onClick={(e) => {
@@ -96,7 +97,11 @@ export default function LogsModal({ onClose }: { onClose: () => void }) {
 						<div className="text-zinc-500">No log records yet.</div>
 					) : (
 						records.map((r, i) => (
-							<div key={`${r.ts}-${i}`} className="mb-1 flex gap-2">
+							<div
+								// biome-ignore lint/suspicious/noArrayIndexKey: records have no id and timestamps can repeat; rows are stateless.
+								key={`${r.ts}-${i}`}
+								className="mb-1 flex gap-2"
+							>
 								<span className="shrink-0 text-zinc-500">
 									{new Date(r.ts * 1000).toLocaleTimeString()}
 								</span>

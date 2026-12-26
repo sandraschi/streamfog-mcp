@@ -1,10 +1,10 @@
 import { Activity, Cpu, Settings as SettingsIcon, Wifi } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import {
-	type HealthResponse,
-	type LlmProvider,
 	apiGet,
 	checkBackendHealth,
+	type HealthResponse,
+	type LlmProvider,
 } from "../lib/api";
 import { useLlmStore } from "../store/llm";
 

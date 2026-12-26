@@ -1,6 +1,6 @@
 import { Wrench } from "lucide-react";
 import { useEffect, useState } from "react";
-import { type ToolInfo, apiGet } from "../lib/api";
+import { apiGet, type ToolInfo } from "../lib/api";
 
 interface ToolsResponse {
 	success: boolean;

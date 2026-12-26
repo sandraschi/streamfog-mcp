@@ -412,6 +412,7 @@ export default function Chat() {
 				) : (
 					messages.map((m, i) => (
 						<div
+							// biome-ignore lint/suspicious/noArrayIndexKey: messages have no id, ts is optional, and the list is append-only.
 							key={`${m.ts ?? "m"}-${i}`}
 							className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
 						>

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import { type HealthResponse, checkBackendHealth } from "../lib/api";
+import { checkBackendHealth, type HealthResponse } from "../lib/api";
 import useZoom from "../lib/useZoom";
 import LogsModal from "./LogsModal";
 

@@ -1,24 +1,7 @@
-# Pre-commit hook: run Biome on frontend sources if a webapp directory exists.
+# Pre-commit hook: run the webapp's own biome:ci script, so the hook and CI use the
+# same pinned biome from node_modules.
 $ErrorActionPreference = "Stop"
-$Root = Split-Path -Parent $PSScriptRoot
-$Biome = "C:\Users\sandr\.local\bin\biome.exe"
-if (-not (Test-Path $Biome)) { exit 0 }
-
-$webDirs = @("webapp", "web_sota", "webapp/frontend", "web")
-$found = $false
-foreach ($dir in $webDirs) {
-    if (Test-Path (Join-Path $Root "$dir\src")) {
-        Push-Location (Join-Path $Root $dir)
-        & $Biome check src/ --write 2>&1 | Out-Null
-        $code = $LASTEXITCODE
-        Pop-Location
-        if ($code -ne 0) {
-            Write-Host "Biome check failed in $dir" -ForegroundColor Red
-            exit $code
-        }
-        $found = $true
-        break
-    }
-}
-if (-not $found) { Write-Host "No webapp dir found - Biome hook skipped" -ForegroundColor DarkGray }
-exit 0
+$Webapp = Join-Path (Split-Path -Parent $PSScriptRoot) "webapp"
+$Bun = Join-Path $env:USERPROFILE ".bun\bin\bun.exe"
+& $Bun run --cwd $Webapp biome:ci
+exit $LASTEXITCODE

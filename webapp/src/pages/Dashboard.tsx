@@ -1,10 +1,10 @@
 import { Camera, Eye, EyeOff, RefreshCw, Sparkles, Wand2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import {
-	type HealthResponse,
 	apiGet,
 	apiPost,
 	checkBackendHealth,
+	type HealthResponse,
 } from "../lib/api";
 
 interface LensEntry {
